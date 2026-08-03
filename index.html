@@ -374,8 +374,32 @@ function irCuaderno(sec){
 }
 
 /* ---------- HOY ---------- */
+var METAEDIT = false;
+function metaCard(){
+  var m = gs('eyp_meta') || '';
+  var h = '<div class="card"><p class="kicker">Mi meta a 10 años</p>';
+  if(METAEDIT){
+    h += '<textarea class="fi" id="metatxt" placeholder="Una sola frase. Grande y clara.">'+he(m)+'</textarea>'+
+    '<button class="btn" onclick="guardarMeta()">Guardar</button>';
+  } else if(m){
+    h += '<p style="font:italic 700 19px/1.4 Georgia,serif;color:var(--gold);margin:6px 0">“'+he(m)+'”</p>'+
+    '<p class="note"><a href="#" onclick="editarMeta();return false" style="color:var(--mut)">editar</a></p>';
+  } else {
+    h += '<p class="note">Todo lo demás se mide contra esta frase. Escríbela una vez; reléela cada día.</p>'+
+    '<button class="btn" onclick="editarMeta()">Escribirla ahora</button>';
+  }
+  return h + '</div>';
+}
+function editarMeta(){ METAEDIT = true; pintaHoy();
+  var t = document.getElementById('metatxt'); if(t) t.focus(); }
+function guardarMeta(){
+  METAEDIT = false;
+  ss('eyp_meta', document.getElementById('metatxt').value.trim());
+  pintaHoy();
+}
 function pintaHoy(){
   var d = diaActual(), el = document.getElementById('hoy'), html='';
+  html += metaCard();
   if(!storageOk){
     html += '<div class="warn">Aviso: este navegador no está guardando datos. '+
     'Abre la app desde su dirección en Safari e instálala en tu pantalla de inicio.</div>';
@@ -568,7 +592,8 @@ function borrar(btn){
 /* ---------- respaldo ---------- */
 function exportar(){
   var data = {app:'Estrategia y Poder', fecha: new Date().toISOString(),
-              cuaderno: libro(), plan: hechos(), inicio: inicio()};
+              cuaderno: libro(), plan: hechos(), inicio: inicio(),
+              meta: gs('eyp_meta') || ''};
   var txt = JSON.stringify(data, null, 1);
   var d = libro(); d.meta = d.meta||{}; d.meta.lastBackup = fechaMX(); guardaLibro(d);
   var nombre = 'respaldo-estrategia.json';
@@ -601,6 +626,7 @@ document.getElementById('impfile').addEventListener('change', function(ev){
       if(data.cuaderno){ guardaLibro(data.cuaderno); }
       if(data.plan){ ss('eyp', JSON.stringify(data.plan)); }
       if(data.inicio){ ss('eyp_inicio', String(data.inicio)); }
+      if(data.meta !== undefined){ ss('eyp_meta', data.meta); }
       pinta(); pintaCuaderno();
       alertaSuave('Respaldo importado.');
     }catch(e){ alertaSuave('Ese archivo no es un respaldo válido.'); }
