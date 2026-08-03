@@ -235,7 +235,20 @@ select.fi{-webkit-appearance:none;font-family:-apple-system,sans-serif}
 <h4>En tu terreno</h4>
 <p>Rockefeller es tu modelo de negocio puro: conocer tus costos por animal, por litro, por ruta, mejor que nadie en tu zona; mantener la operación más eficiente de tu mercado; guardar silencio sobre tus planes y tus números; construir caja para comprar cuando otros tengan que vender — tierra, ganado, equipos, negocios enteros. En tu región habrá crisis — sequías, caídas de precio, apuros ajenos. El que llega a ellas con caja y datos, cosecha.</p>
 <h4>La práctica</h4>
-<p>Pregunta Rockefeller del mes: ¿cuál es el costo exacto que no conozco con precisión en mi operación? Ve por ese número. Y empieza a construir — aunque sea despacio — tu <b>fondo de oportunidades</b>: dinero que no se toca, cuyo único fin es comprar barato en la próxima crisis.</p></div></details></section>
+<p>Pregunta Rockefeller del mes: ¿cuál es el costo exacto que no conozco con precisión en mi operación? Ve por ese número. Y empieza a construir — aunque sea despacio — tu <b>fondo de oportunidades</b>: dinero que no se toca, cuyo único fin es comprar barato en la próxima crisis.</p></div></details>
+<details class="card"><summary>Extra: El respeto — los ocho ingredientes</summary><div class="bd"><h4>La idea central</h4>
+<p>El respeto no se pide ni se impone: <b>se acumula</b>. Es la suma de cientos de momentos chicos en los que la gente te observa — y en una región chica te observan todos, todo el tiempo. No lo confundas con el miedo: el miedo obedece mientras estás mirando; el respeto trabaja cuando no estás. Por eso un negocio que funcione sin ti solo existe si hay respeto.</p>
+<h4>Los ocho ingredientes</h4>
+<p><b>1. Palabra de piedra.</b> Promete poco y cumple todo. Y la versión más poderosa: pagar bien y pagar puntual. La fama de "con él se cobra sin pedir" es el respeto más barato de comprar y el más caro de recuperar.</p>
+<p><b>2. Competencia visible.</b> La gente respeta al que sabe: tus números al centavo, los precios del mercado, el oficio tan bien como el que lo hace. Al que sabe no lo chamaquean — y eso se corre solo.</p>
+<p><b>3. Serenidad bajo presión.</b> El que grita ya perdió: enseñó que se le puede sacar de control. En la crisis, el que baja la voz, pregunta, decide y actúa genera un respeto que ningún discurso compra. Que jamás te vean perder la cabeza.</p>
+<p><b>4. Justicia sin humillación.</b> Reglas parejas para todos. Al que cumple se le reconoce en público; al que falla se le corrige en privado. La dureza genera respeto; la humillación genera odio, y el odio trabaja contra ti en la sombra.</p>
+<p><b>5. Firmeza probada.</b> Que se sepa que contigo no se juega. No hace falta pelear seguido: hace falta que la única vez que te probaron, la respuesta haya sido seria, calmada y cara. Después, la fama trabaja por ti.</p>
+<p><b>6. Trato digno hacia abajo.</b> Saludar por su nombre, conocer a la familia, el favor personal al hombre correcto. El respeto que das hacia abajo regresa multiplicado.</p>
+<p><b>7. Silencio y sobriedad.</b> No presumas ganancias, no cuentes planes, no te quejes, no lleves chismes. El que habla poco y hace mucho adquiere un peso casi físico.</p>
+<p><b>8. No buscar aprobación.</b> El que busca caer bien cede, y el que cede pierde respeto justo por buscarlo. Toma la decisión correcta aunque caiga mal, con explicación corta y sin disculparte de más.</p>
+<h4>Cómo usarlo</h4>
+<p>En <b>Cuaderno → Respeto</b>, califícate del 1 al 10 en cada ingrediente, con honestidad brutal, una vez por semana o al mes. El más bajo es tu tarea del mes. El historial de promedios te dirá si estás avanzando — y recuerda: el respeto se construye en años y se pierde en un día.</p></div></details></section>
 
 </main>
 
@@ -298,7 +311,7 @@ function toggle(d){
   ss('eyp', JSON.stringify(h)); pinta();
 }
 
-var VACIO = {diario:[], fichas:[], favores:[], promesas:[], jugadas:[], meta:{}};
+var VACIO = {diario:[], fichas:[], favores:[], promesas:[], jugadas:[], respeto:[], meta:{}};
 function libro(){
   try{
     var d = JSON.parse(gs('eyp_cuaderno')||'null');
@@ -346,6 +359,22 @@ var TIPOS = {
    tit:function(e){return e.quien||'(¿quién?)';},
    sub:function(e){return (e.estado||'Pendiente')+(e.cuando?' · para: '+e.cuando:'')+(e.f?' · '+e.f:'');},
    res:function(e){return e.que||'';}},
+ respeto: {nom:'Respeto', nuevo:'＋ Calificarme hoy', fields:[
+   {k:'r1', l:'1. Palabra de piedra — promesas cumplidas, pagos puntuales', t:'sel', o:['1','2','3','4','5','6','7','8','9','10']},
+   {k:'r2', l:'2. Competencia visible — mis números, mi oficio', t:'sel', o:['1','2','3','4','5','6','7','8','9','10']},
+   {k:'r3', l:'3. Serenidad bajo presión — nadie me vio perder el control', t:'sel', o:['1','2','3','4','5','6','7','8','9','10']},
+   {k:'r4', l:'4. Justicia sin humillación — parejo; corrijo en privado, reconozco en público', t:'sel', o:['1','2','3','4','5','6','7','8','9','10']},
+   {k:'r5', l:'5. Firmeza probada — conmigo no se juega', t:'sel', o:['1','2','3','4','5','6','7','8','9','10']},
+   {k:'r6', l:'6. Trato digno hacia abajo — nombres, familias, favores', t:'sel', o:['1','2','3','4','5','6','7','8','9','10']},
+   {k:'r7', l:'7. Silencio y sobriedad — no presumo, no me quejo, no chismeo', t:'sel', o:['1','2','3','4','5','6','7','8','9','10']},
+   {k:'r8', l:'8. No busco aprobación — decido lo correcto aunque caiga mal', t:'sel', o:['1','2','3','4','5','6','7','8','9','10']},
+   {k:'tarea', l:'Mi tarea del mes (el ingrediente más bajo: qué voy a hacer)', t:'area'}],
+   tit:function(e){
+     var s=0, n=0;
+     for(var i=1;i<=8;i++){ var v=parseInt(e['r'+i],10); if(!isNaN(v)){s+=v;n++;} }
+     return n ? 'Promedio: '+(Math.round(s/n*10)/10) : '(sin calificar)';
+   },
+   sub:function(e){return e.f||'';}, res:function(e){return e.tarea||'';}},
  jugadas: {nom:'Jugadas', nuevo:'＋ Analizar una jugada', fields:[
    {k:'nombre', l:'Nombre de la jugada', t:'text'},
    {k:'q1', l:'1. ¿Qué quiere cada actor DE VERDAD?', t:'area'},
@@ -473,7 +502,8 @@ function pintaCuaderno(){
   var favs = libro().favores, dados=0, recib=0;
   for(var i=0;i<favs.length;i++){ if(favs[i].dir==='Yo lo di') dados++; else recib++; }
   var cuenta = {diario:libro().diario.length, fichas:libro().fichas.length,
-    favores:favs.length, promesas:libro().promesas.length, jugadas:libro().jugadas.length};
+    favores:favs.length, promesas:libro().promesas.length,
+    respeto:libro().respeto.length, jugadas:libro().jugadas.length};
   for(var k in TIPOS){
     out += '<button class="'+(k===SECCION?'on':'')+'" onclick="SECCION=\''+k+'\';pintaCuaderno()">'+
       TIPOS[k].nom+(cuenta[k]?' ('+cuenta[k]+')':'')+'</button>';
@@ -483,7 +513,7 @@ function pintaCuaderno(){
   document.getElementById('addbtn').onclick = function(){ nuevo(); };
 
   // aviso de respaldo
-  var meta = libro().meta||{}, total = cuenta.diario+cuenta.fichas+cuenta.favores+cuenta.promesas+cuenta.jugadas;
+  var meta = libro().meta||{}, total = cuenta.diario+cuenta.fichas+cuenta.favores+cuenta.promesas+cuenta.jugadas+cuenta.respeto;
   var warn = '';
   if(total >= 5){
     var last = meta.lastBackup ? Math.floor((hoyMX()-Date.parse(meta.lastBackup))/86400000) : null;
