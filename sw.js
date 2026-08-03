@@ -1,4 +1,4 @@
-var C = 'eyp-v2-1';
+var C = 'eyp-v2-2';
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(C).then(function(c){
     return c.addAll(['./', './index.html', './icon-192.png', './icon-180.png', './manifest.json']);

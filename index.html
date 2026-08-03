@@ -114,7 +114,8 @@ select.fi{-webkit-appearance:none;font-family:-apple-system,sans-serif}
 
 <section id="plan" class="tab">
   <div class="card"><div class="bar"><i id="barfill"></i></div>
-  <div class="pct" id="pct"></div></div>
+  <div class="pct" id="pct"></div>
+  <div class="pct" id="inicioinfo" style="margin-top:6px"></div></div>
   <div id="planlist"></div>
 </section>
 
@@ -253,7 +254,7 @@ select.fi{-webkit-appearance:none;font-family:-apple-system,sans-serif}
 
 <script>
 var SEMANAS = [{"n": 1, "tema": "Ver el mundo como es (Maquiavelo)", "lect": "resumen de El Príncipe", "dias": [{"d": 1, "t": "Lee \"La esencia\" y las ideas 1-2. Práctica: estrena tu cuaderno de jugadas. Escribe tu meta a 10 años en una frase."}, {"d": 2, "t": "Ideas 3-4. Práctica: apunta 3 decisiones recientes que tomaste por lo que alguien dijo y no por lo que hizo. ¿Qué habrías hecho distinto?"}, {"d": 3, "t": "Ideas 5-6. Práctica: identifica tu mayor dependencia (una persona, un cliente, un proveedor sin el cual te dolería mucho). Escribe una alternativa posible."}, {"d": 4, "t": "Relee \"En tu terreno\". Práctica: empieza el registro de promesas — toda promesa que te hagan hoy, al cuaderno, con fecha."}, {"d": 5, "t": "Práctica: pregúntale a la persona de más confianza de tu operación: \"¿qué problema estoy dejando pasar?\". Solo escucha. No te defiendas."}, {"d": 6, "t": "Práctica: identifica un \"dique\" que puedas construir este mes (una reserva, un respaldo, un segundo proveedor). Da el primer paso."}, {"d": 7, "t": "Repaso semanal: revisa el cuaderno. ¿Quién cumplió sus promesas esta semana? ¿Quién no?"}]}, {"n": 2, "tema": "Por qué la gente dice sí (Cialdini)", "lect": "resumen de Las armas de la persuasión", "dias": [{"d": 8, "t": "Lee la esencia y los resortes 1-2. Práctica: arranca tu mapa de favores (dados y recibidos)."}, {"d": 9, "t": "Resortes 3-4. Práctica: en tu próxima conversación de negocios, dedica los primeros 5 minutos a lo personal. Observa el cambio de tono."}, {"d": 10, "t": "Resortes 5-6. Práctica: prepara los números exactos de un tema pendiente y úsalos hoy en una conversación. Nota el efecto de la precisión."}, {"d": 11, "t": "Práctica: convierte un acuerdo de palabra en escrito hoy — un mensaje de \"entonces quedamos en esto\" basta."}, {"d": 12, "t": "Práctica: haz un favor pequeño, personal y no pedido a alguien valioso para tu futuro. Sin mencionar nada a cambio."}, {"d": 13, "t": "Práctica de defensa: recuerda la última vez que alguien te hizo un favor y luego te pidió algo grande. ¿Habrías aceptado sin el favor previo?"}, {"d": 14, "t": "Repaso: actualiza el mapa de favores. ¿Con quién estás en deuda? ¿Quién está en deuda contigo?"}]}, {"n": 3, "tema": "Negociar como el FBI (Voss)", "lect": "resumen de Rompe la barrera del no", "dias": [{"d": 15, "t": "Lee herramientas 1-2. Práctica: usa el espejo 3 veces hoy en pláticas normales. Repite las últimas palabras y cállate."}, {"d": 16, "t": "Herramientas 3-4. Práctica: etiqueta una emoción hoy (\"parece que esto te preocupa...\"). Busca un \"así es\"."}, {"d": 17, "t": "Herramienta 5. Práctica: sustituye un reclamo por una pregunta calibrada: en lugar de \"quedaste en entregarme\", prueba \"¿cómo vamos con lo que quedamos?\"."}, {"d": 18, "t": "Herramientas 6-7. Práctica: decide tu número de salida para tu próxima negociación real, y escríbelo ANTES de sentarte."}, {"d": 19, "t": "Herramienta 8. Práctica: a un acuerdo ya cerrado, agrégale el \"cómo\": \"¿cómo sabremos que esto va caminando bien?\"."}, {"d": 20, "t": "Práctica mayor: aplica el paquete completo (escuchar → espejo → etiqueta → pregunta calibrada) en una negociación real de esta semana."}, {"d": 21, "t": "Repaso: escribe qué herramienta te funcionó mejor y con quién. Esa es tu arma natural; afílala."}]}, {"n": 4, "tema": "El radar (48 leyes, defensa)", "lect": "resumen de Las 48 leyes — sección \"para defenderte\"", "dias": [{"d": 22, "t": "Práctica: repasa tus tratos del último año. ¿Alguien usó contigo la generosidad selectiva? ¿El espía amistoso? Apúntalo sin rencor: es entrenamiento."}, {"d": 23, "t": "Práctica: en cada conversación de hoy, fíjate quién pregunta mucho y cuenta poco. Apunta quién colecciona información en tu mundo."}, {"d": 24, "t": "Práctica: detecta una \"ilusión en venta\" (promesa demasiado buena) que tengas enfrente ahora. Escribe los números aburridos de esa promesa."}, {"d": 25, "t": "Práctica: revisa tus cuentas claras con amigos. ¿Hay algún trato con un amigo que no tenga números claros? Ponle números esta semana."}, {"d": 26, "t": "Práctica: hoy, en una junta o plática, di deliberadamente menos de lo necesario. Deja silencios. Observa quién los llena y con qué."}, {"d": 27, "t": "Práctica: identifica la envidia disfrazada a tu alrededor (crítica constante, frialdad ante tus logros). No la confrontes; solo apúntala y baja el perfil con esa persona."}, {"d": 28, "t": "Repaso: escribe las 3 jugadas que más se usan contra ti. Ya tienes radar."}]}, {"n": 5, "tema": "La ofensiva limpia (48 leyes, ejecución)", "lect": "resumen de Las 48 leyes — sección \"para ejecutar\"", "dias": [{"d": 29, "t": "Ley 5. Práctica: escribe qué reputación exacta quieres tener en tu zona en una frase. Todo lo que hagas esta semana, mídelo contra esa frase."}, {"d": 30, "t": "Ley 13. Práctica: replantea una petición pendiente en términos del interés del otro y hazla hoy."}, {"d": 31, "t": "Ley 35. Práctica: identifica un trato donde estés mostrando prisa. Detente. Define qué esperas y hasta cuándo."}, {"d": 32, "t": "Ley 9. Práctica: hay algo que llevas tiempo tratando de convencer con palabras. Diseña la demostración pequeña que lo pruebe con hechos."}, {"d": 33, "t": "Ley 43. Práctica: elige a la persona que necesitas que haga algo. ¿Qué necesitaría para QUERER hacerlo? Dáselo."}, {"d": 34, "t": "Práctica: revisa tu registro de promesas — ¿tú has cumplido todo lo que has prometido este mes? La reputación empieza en casa."}, {"d": 35, "t": "Repaso: ¿qué ley ejecutaste mejor? ¿Cuál te cuesta más? Esa es tu tarea del mes próximo."}]}, {"n": 6, "tema": "Leer personas (Leyes de la naturaleza humana)", "lect": "resumen de Las leyes de la naturaleza humana", "dias": [{"d": 36, "t": "Ideas 1-2. Práctica: arranca las fichas de tus 5 personas clave: qué la mueve, qué teme, cómo actúa bajo presión."}, {"d": 37, "t": "Idea 3. Práctica: en cada conversación de hoy, fíjate en UNA cosa no verbal: tono, manos, tensión al tocar ciertos temas. Apunta un hallazgo."}, {"d": 38, "t": "Práctica: piensa en una decisión \"ilógica\" que alguien tomó recientemente cerca de ti. ¿Qué emoción la explica? (miedo, orgullo, envidia, necesidad)."}, {"d": 39, "t": "Idea 4. Práctica: ¿a quién le va peor que a ti que ve tus resultados de cerca? Baja el perfil con esa persona una semana y observa."}, {"d": 40, "t": "Idea 5. Práctica (la difícil): escribe TUS tres impulsos que te han costado dinero o relaciones. Solo el que se conoce, se controla."}, {"d": 41, "t": "Idea 6. Práctica: revisa tu meta a 10 años del Día 1. ¿Qué decisión de esta semana la sirve? ¿Cuál la traiciona?"}, {"d": 42, "t": "Repaso: relee tus 5 fichas. Complétalas con lo observado. Ya piensas como LBJ."}]}, {"n": 7, "tema": "El método LBJ (Caro)", "lect": "resumen de Los años de Lyndon Johnson", "dias": [{"d": 43, "t": "Método 1-2. Práctica: elige a tu actor más importante. Llena su ficha completa: situación, ambición, miedo, qué necesita para \"reelegirse\" (mantener su posición)."}, {"d": 44, "t": "Método 3. Práctica: identifica a tus 3 hombres-llave (tus \"Richard Russell\"). ¿A cuál puedes serle útil este mes?"}, {"d": 45, "t": "Método 4. Práctica: revisa tu mapa de favores. ¿Tienes favores \"cobrables\"? No los cobres aún — solo identifica cuál cobrarías y para qué."}, {"d": 46, "t": "Método 5. Práctica: antes de tu próxima junta o negociación, cuenta los votos: ¿quién está contigo, quién en contra, quién se voltea? Si no sabes, averigua antes de jugar."}, {"d": 47, "t": "Método 6. Práctica: en un asunto donde intentas convencer a varios, identifica al hombre-llave que mueve a los demás. Concentra ahí tu esfuerzo."}, {"d": 48, "t": "Práctica mayor: ejecuta el favor al hombre-llave elegido el Día 44. Personal, útil, sin cobrar."}, {"d": 49, "t": "Repaso: tu banco de favores, tus fichas y tu conteo de votos. Este es el método completo; lo demás es repetición."}]}, {"n": 8, "tema": "El juego largo (Rockefeller) + integración", "lect": "resumen de Titán", "dias": [{"d": 50, "t": "Método 1-2. Práctica: elige el costo que no conoces con precisión. Empieza a medirlo hoy."}, {"d": 51, "t": "Método 3. Práctica: audita tu silencio: ¿quién sabe de tus planes y ganancias que no necesita saberlo? Cierra una fuga."}, {"d": 52, "t": "Método 4. Práctica: define tu fondo de oportunidades: cuánto, dónde, y la regla de cuándo sí se usa (solo para comprar barato en crisis)."}, {"d": 53, "t": "Método 5. Práctica: ¿qué competidor o rival podría ser mejor aliado que enemigo? Escribe cómo se vería esa alianza."}, {"d": 54, "t": "Método 6. Práctica: escribe una inversión a 10 años que casi nadie de tu zona haría por impaciencia. No la ejecutes aún; solo desarróllala."}, {"d": 55, "t": "Integración: relee tu cuaderno completo, del Día 1 a hoy. Subraya los 5 hallazgos más valiosos."}, {"d": 56, "t": "Escribe tu doctrina personal: 10 reglas tuyas, con tus palabras, sacadas de estas 8 semanas. Esa página vale más que los 7 libros — es tuya."}]}];
-var INICIO = Date.UTC(2026, 7, 3); // lunes 3 de agosto de 2026 (Día 1)
+var INICIO_DEF = Date.UTC(2026, 7, 3); // lunes 3 de agosto de 2026 (Día 1 original)
 
 /* ---------- utilidades ---------- */
 function hoyMX(){
@@ -265,7 +266,16 @@ function fechaMX(){
   return new Intl.DateTimeFormat('es-MX', {timeZone:'America/Mexico_City',
     day:'numeric', month:'long', year:'numeric'}).format(new Date());
 }
-function diaActual(){ return Math.floor((hoyMX() - INICIO) / 86400000) + 1; }
+function fechaDe(ms){
+  return new Intl.DateTimeFormat('es-MX', {timeZone:'UTC',
+    day:'numeric', month:'long', year:'numeric'}).format(new Date(ms));
+}
+function inicio(){
+  var v = gs('eyp_inicio');
+  if(v){ var n = parseInt(v, 10); if(!isNaN(n)) return n; }
+  return INICIO_DEF;
+}
+function diaActual(){ return Math.floor((hoyMX() - inicio()) / 86400000) + 1; }
 function semanaDe(d){ return SEMANAS[Math.min(7, Math.floor((d-1)/7))]; }
 function entradaDe(d){
   var w = semanaDe(d);
@@ -372,8 +382,9 @@ function pintaHoy(){
   }
   if(d < 1){
     html += '<div class="card"><p class="kicker">Tu plan</p>'+
-    '<p class="big">Arranca el lunes 3 de agosto</p>'+
-    '<p>Mientras tanto: lee la Introducción en Libros y estrena tu Cuaderno.</p></div>';
+    '<p class="big">Arranca el '+fechaDe(inicio())+'</p>'+
+    '<p>Mientras tanto: lee la Introducción en Libros y estrena tu Cuaderno. '+
+    'O ve a Plan y toca “Empezar mi plan desde hoy”.</p></div>';
   } else if(d > 56){
     html += '<div class="card"><p class="kicker">Programa completado</p>'+
     '<p class="big">56 de 56. Se dice fácil; no lo es.</p>'+
@@ -416,6 +427,20 @@ function pintaPlan(){
   var n = h.length;
   document.getElementById('barfill').style.width = (n/56*100)+'%';
   document.getElementById('pct').textContent = n+' de 56 días completados';
+  document.getElementById('inicioinfo').innerHTML =
+    'Tu Día 1: '+fechaDe(inicio())+
+    ' &nbsp;·&nbsp; <a href="#" id="rst" onclick="reiniciar(this);return false" '+
+    'style="color:var(--wine)">Empezar mi plan desde hoy</a>';
+}
+var RST1 = false;
+function reiniciar(a){
+  if(!RST1){ RST1 = true;
+    a.textContent = '¿Seguro? Tu Día 1 será hoy y se borran las palomitas. Toca otra vez';
+    return; }
+  RST1 = false;
+  ss('eyp_inicio', String(hoyMX()));
+  ss('eyp', '[]');
+  pinta();
 }
 
 /* ---------- CUADERNO ---------- */
@@ -543,7 +568,7 @@ function borrar(btn){
 /* ---------- respaldo ---------- */
 function exportar(){
   var data = {app:'Estrategia y Poder', fecha: new Date().toISOString(),
-              cuaderno: libro(), plan: hechos()};
+              cuaderno: libro(), plan: hechos(), inicio: inicio()};
   var txt = JSON.stringify(data, null, 1);
   var d = libro(); d.meta = d.meta||{}; d.meta.lastBackup = fechaMX(); guardaLibro(d);
   var nombre = 'respaldo-estrategia.json';
@@ -575,6 +600,7 @@ document.getElementById('impfile').addEventListener('change', function(ev){
       var data = JSON.parse(r.result);
       if(data.cuaderno){ guardaLibro(data.cuaderno); }
       if(data.plan){ ss('eyp', JSON.stringify(data.plan)); }
+      if(data.inicio){ ss('eyp_inicio', String(data.inicio)); }
       pinta(); pintaCuaderno();
       alertaSuave('Respaldo importado.');
     }catch(e){ alertaSuave('Ese archivo no es un respaldo válido.'); }
