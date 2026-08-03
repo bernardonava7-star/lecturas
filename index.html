@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Estrategia">
+<meta name="theme-color" content="#1d1915">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Estrategia y Poder</title>
+<style>
+:root{--bg:#1d1915;--card:#292319;--card2:#322b20;--line:#3f372a;--txt:#eae3d3;
+--mut:#a89d88;--gold:#cfa64e;--wine:#c05c66;--ok:#7fae6b;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);
+font:17px/1.55 Georgia,'Times New Roman',serif;
+padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+header{padding:calc(14px + env(safe-area-inset-top)) 18px 12px;text-align:center;
+border-bottom:1px solid var(--line)}
+header h1{font:700 19px/1.2 -apple-system,'Helvetica Neue',sans-serif;
+letter-spacing:.12em;color:var(--gold);margin:0}
+main{padding:16px 14px;max-width:640px;margin:0 auto}
+.tab{display:none}.tab.on{display:block}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#161310;
+border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:20}
+nav>button{flex:1;background:none;border:none;color:var(--mut);padding:13px 2px 11px;
+font:600 13px -apple-system,'Helvetica Neue',sans-serif;cursor:pointer}
+nav>button.on{color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+padding:16px;margin:0 0 14px}
+.card h4{font:700 12.5px -apple-system,sans-serif;text-transform:uppercase;
+letter-spacing:.06em;color:var(--gold);margin:16px 0 6px}
+.card p{margin:8px 0}.card ul{margin:8px 0;padding-left:20px}.card li{margin:6px 0}
+details.card{padding:0}
+details.card summary{list-style:none;cursor:pointer;padding:15px 16px;
+font:700 15.5px -apple-system,'Helvetica Neue',sans-serif;color:var(--txt);
+display:flex;justify-content:space-between;align-items:center;gap:8px}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary::after{content:'+';color:var(--gold);font-size:20px;flex:0 0 auto}
+details[open].card summary::after{content:'–'}
+details.card .bd{padding:0 16px 14px;border-top:1px solid var(--line)}
+.kicker{font:700 12px -apple-system,sans-serif;text-transform:uppercase;
+letter-spacing:.1em;color:var(--wine);margin:0 0 4px}
+.big{font:700 29px/1.15 Georgia,serif;margin:2px 0}
+.lect{color:var(--mut);font-size:15px;font-style:italic;margin:10px 0}
+.note{color:var(--mut);font-size:14.5px;font-style:italic}
+.btn{display:block;width:100%;margin-top:12px;padding:14px;border-radius:12px;
+border:1px solid var(--gold);background:none;color:var(--gold);
+font:700 16px -apple-system,sans-serif;cursor:pointer;text-align:center}
+.btn.did{background:var(--ok);border-color:var(--ok);color:#15230f}
+.btn.sec{border-color:var(--mut);color:var(--mut);font-weight:600}
+.bar{height:8px;background:var(--card2);border-radius:6px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:var(--gold);width:0%}
+.pct{color:var(--mut);font-size:13.5px;font-family:-apple-system,sans-serif}
+.day{display:flex;gap:11px;padding:11px 0;border-top:1px solid var(--line);align-items:flex-start}
+.day:first-of-type{border-top:none}
+.chk{flex:0 0 auto;width:26px;height:26px;margin-top:2px;border:2px solid var(--mut);
+border-radius:8px;background:none;color:transparent;font-size:16px;line-height:1;cursor:pointer}
+.chk.did{background:var(--ok);border-color:var(--ok);color:#15230f}
+.day.today{background:var(--card2);border-radius:10px;padding:11px 8px;border-top:none}
+.day .dn{font:700 13px -apple-system,sans-serif;color:var(--wine)}
+.day p{margin:2px 0 0;font-size:15.5px}
+/* --- cuaderno --- */
+.seg{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px;-webkit-overflow-scrolling:touch}
+.seg button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);
+color:var(--mut);border-radius:20px;padding:8px 14px;
+font:600 14px -apple-system,sans-serif;cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--gold);border-color:var(--gold);color:#221d18}
+.addbtn{width:100%;padding:14px;border-radius:12px;border:1px dashed var(--gold);
+background:none;color:var(--gold);font:700 16px -apple-system,sans-serif;
+cursor:pointer;margin:0 0 14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:13px;
+padding:13px 15px;margin:0 0 10px;cursor:pointer}
+.item .t{font:700 15.5px -apple-system,sans-serif;color:var(--txt)}
+.item .s{font:600 12.5px -apple-system,sans-serif;color:var(--gold);margin-top:2px}
+.item .x{color:var(--mut);font-size:14.5px;margin-top:4px;display:-webkit-box;
+-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.search{width:100%;padding:11px 14px;border-radius:11px;border:1px solid var(--line);
+background:var(--card2);color:var(--txt);font:15px -apple-system,sans-serif;margin:0 0 12px}
+.search::placeholder{color:var(--mut)}
+.warn{background:#3a2a20;border:1px solid #6b4a2a;border-radius:12px;padding:12px 14px;
+color:#e0b984;font:14px -apple-system,sans-serif;margin:0 0 14px}
+.empty{color:var(--mut);font-style:italic;text-align:center;padding:22px 10px}
+/* --- modal --- */
+#modal{display:none;position:fixed;inset:0;background:var(--bg);z-index:30;overflow-y:auto;
+-webkit-overflow-scrolling:touch}
+#modal.on{display:block}
+#modal .mh{position:sticky;top:0;background:#161310;display:flex;align-items:center;
+justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;
+border-bottom:1px solid var(--line);z-index:31}
+#modal .mh b{font:700 16px -apple-system,sans-serif;color:var(--txt)}
+#modal .mh button{background:none;border:none;font:600 16px -apple-system,sans-serif;
+cursor:pointer;padding:6px 8px}
+#mcancel{color:var(--mut)} #msave{color:var(--gold);font-weight:700}
+#mbody{padding:16px 14px calc(40px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto}
+.fl{display:block;font:600 13px -apple-system,sans-serif;color:var(--gold);
+margin:16px 0 6px;text-transform:uppercase;letter-spacing:.05em}
+input.fi,textarea.fi,select.fi{width:100%;padding:12px;border-radius:11px;
+border:1px solid var(--line);background:var(--card);color:var(--txt);
+font:16px Georgia,serif}
+textarea.fi{min-height:88px;resize:vertical}
+select.fi{-webkit-appearance:none;font-family:-apple-system,sans-serif}
+.del{margin-top:26px;border-color:var(--wine);color:var(--wine)}
+</style>
+</head>
+<body>
+<header><h1>ESTRATEGIA Y PODER</h1></header>
+<main>
+
+<section id="hoy" class="tab on"></section>
+
+<section id="plan" class="tab">
+  <div class="card"><div class="bar"><i id="barfill"></i></div>
+  <div class="pct" id="pct"></div></div>
+  <div id="planlist"></div>
+</section>
+
+<section id="cuaderno" class="tab">
+  <div class="seg" id="seg"></div>
+  <div id="bkwarn"></div>
+  <button class="addbtn" id="addbtn"></button>
+  <input class="search" id="search" placeholder="Buscar…">
+  <div id="list"></div>
+  <div class="card" id="respaldo" style="margin-top:18px">
+    <p class="kicker">Respaldo</p>
+    <p class="note" id="bkinfo"></p>
+    <button class="btn" onclick="exportar()">Exportar respaldo</button>
+    <button class="btn sec" id="impbtn" onclick="importar(this)">Importar respaldo</button>
+    <input type="file" id="impfile" accept=".json" style="display:none">
+  </div>
+</section>
+
+<section id="libros" class="tab"><details class="card"><summary>Introducción — Cómo usar este manual</summary><div class="bd"><p>Este manual tiene dos partes. La primera son los resúmenes de los siete libros: la esencia de cada uno, sus ideas clave y cómo se aplican a tu terreno — tu negocio, tus negociaciones, tu gente. La segunda es un plan de 8 semanas, día por día, que te dice qué leer y qué practicar cada día.</p>
+<p>La regla más importante: <b>una idea al día, aplicada, vale más que un libro entero leído sin practicar.</b> Este material no es para admirarlo, es para usarlo. Cada semana tiene un tema y cada día una práctica concreta de 5 a 15 minutos. La lectura te da el mapa; la práctica te da el músculo.</p>
+<p>Consíguete un cuaderno — tu <b>cuaderno de jugadas</b>. Ahí vas a apuntar lo que observes de cada persona, cada negociación, cada favor dado y recibido. Los grandes estrategas no confían en la memoria: LBJ tenía fichas de cada senador, Rockefeller apuntaba cada centavo. Tu cuaderno es tu arma principal.</p>
+<p>Y recuerda el marco de todo esto: buscas ser el estratega al que nadie engaña, no el que engaña. Tu reputación de hombre que cumple — pero al que no se le puede ver la cara — es la palanca más grande que vas a construir.</p></div></details>
+<details class="card"><summary>1. El Príncipe — Nicolás Maquiavelo</summary><div class="bd"><h4>La esencia</h4>
+<p>Escrito hace 500 años por un diplomático florentino que vio de cerca cómo se gana y se pierde el poder. Su idea central: <b>ve el mundo como es, no como debería ser.</b> El que actúa según cómo "deberían" ser las personas, en lugar de cómo son, se arruina. No es un libro de maldad; es un libro de realismo.</p>
+<h4>Las ideas clave</h4>
+<p><b>1. Juzga por hechos, no por palabras.</b> La gente te va a decir lo que te quiere decir. Lo que hace es lo que es. Un empleado se mide por sus números y sus actos, no por sus explicaciones.</p>
+<p><b>2. Es más seguro ser respetado que ser amado — pero nunca odiado.</b> El cariño depende del humor del otro; el respeto depende de ti. El que te quiere te puede fallar cuando le convenga; el que te respeta lo piensa dos veces. Pero el odio te crea enemigos que trabajan contra ti en la sombra: evítalo siempre.</p>
+<p><b>3. Los favores se dan en gotas; los golpes, de una sola vez.</b> Si tienes que tomar una decisión dura — un despido, un recorte, un cambio de reglas — hazlo de un solo golpe y completo. Si tienes beneficios que dar, dalos poco a poco, para que se aprecien y se recuerden.</p>
+<p><b>4. Nunca dependas por completo de la fortuna ajena.</b> Maquiavelo desconfiaba de los "ejércitos prestados". Traducido: no construyas tu negocio sobre una sola relación, un solo cliente, un solo hombre clave. Diversifica tus apoyos para que nadie tenga la llave de tu casa.</p>
+<p><b>5. Rodéate de gente que te diga la verdad — y castiga la adulación.</b> El príncipe que solo escucha lo que quiere oír termina ciego. Premia al que te trae malas noticias a tiempo; es el empleado más valioso que tienes.</p>
+<p><b>6. La preparación vence a la suerte.</b> La fortuna, dice Maquiavelo, es un río: cuando está calmado, el sabio construye diques. Los problemas se previenen en tiempos de calma, no se improvisan en la crisis.</p>
+<h4>En tu terreno</h4>
+<p>Tú ya operas con varias de estas ideas: gestionar por datos en vez de por confianza ciega, verificar en lugar de creer, diseñar sistemas donde robar sea difícil en vez de dar sermones. Eso es Maquiavelo bien entendido. Lo que este libro te agrega es la disciplina de aplicarlo <b>siempre</b>, no solo cuando ya desconfías: leer a cada proveedor, cada comprador y cada empleado por sus hechos desde el primer día, y construir tus diques — reservas, alternativas, información — cuando el río está tranquilo.</p>
+<h4>La práctica</h4>
+<p>Cada vez que alguien te prometa algo, apunta en tu cuaderno la promesa y la fecha. Revisa cada semana quién cumplió y quién no. En tres meses tendrás un mapa exacto de quién es quién a tu alrededor.</p></div></details>
+<details class="card"><summary>2. Las 48 leyes del poder — Robert Greene</summary><div class="bd"><h4>La esencia</h4>
+<p>Un catálogo crudo de cómo funciona el poder entre las personas, sacado de 3,000 años de historia. Ojo con esto: no todas las leyes son para ejecutarlas — varias son jugadas sucias que destruyen la confianza. <b>Úsalo como radar, no como manual:</b> su mayor valor es que te permite detectar cuándo alguien te está aplicando una jugada a ti.</p>
+<h4>Las leyes que más te sirven (para ejecutar)</h4>
+<p><b>Ley 5 — Casi todo depende de tu reputación: defiéndela con la vida.</b> Tu reputación es tu activo más valioso. Una sola mancha de incumplimiento o de abuso cuesta años. Cuídala como cuidas tu dinero.</p>
+<p><b>Ley 4 — Di menos de lo necesario.</b> El que habla de más regala información y se compromete de más. En cada negociación, el que más escucha, más aprende. El silencio incomoda al otro y lo hace hablar.</p>
+<p><b>Ley 13 — Cuando pidas ayuda, apela al interés del otro, nunca a su compasión.</b> No pidas favores "por ser buena gente". Presenta lo que el otro gana. "Esto te conviene porque..." abre más puertas que "ayúdame porque te necesito".</p>
+<p><b>Ley 35 — Domina el arte del tiempo.</b> Saber esperar es poder. No cierres tratos con prisa, no muestres urgencia — el que muestra urgencia paga más. Y cuando llegue el momento correcto, ejecuta rápido y sin titubear.</p>
+<p><b>Ley 9 — Gana con acciones, nunca con discusiones.</b> Discutir para convencer genera resentimiento aunque ganes. Mejor demuestra. Si crees que un método es mejor, pruébalo en pequeño y deja que los resultados hablen.</p>
+<p><b>Ley 43 — Trabaja sobre el corazón y la mente de los demás.</b> La coerción genera resistencia que tarde o temprano te cobra. El que logra que los demás <b>quieran</b> hacer lo que a él le conviene, tiene poder de verdad.</p>
+<h4>Las leyes que debes conocer (para defenderte)</h4>
+<p><b>Ley 2 — Cuidado con los amigos; aprende a usar a los enemigos.</b> Los abusos más caros vienen de la confianza mal depositada. La amistad no exime de cuentas claras.</p>
+<p><b>Ley 3 / Ley 14 — Oculta tus intenciones / El espía amistoso.</b> Cuando alguien pregunta mucho y dice poco, está haciendo contigo lo que tú deberías hacer con él. Detéctalo.</p>
+<p><b>Ley 12 — La generosidad selectiva desarma.</b> Desconfía del regalo inesperado del que quiere algo grande de ti. Un favor pequeño antes de una petición grande es una jugada clásica.</p>
+<p><b>Ley 27 / Ley 32 — Vender ilusiones.</b> El que te promete rendimientos mágicos o te pinta fantasías está jugando con tu deseo de creer. Los números aburridos son tus amigos.</p>
+<h4>En tu terreno</h4>
+<p>En una plaza chica todo se sabe. Eso hace la Ley 5 (reputación) diez veces más poderosa para ti que para alguien de ciudad grande: cada trato que cumples le llega al oído a todos los demás con los que vas a tratar. Y hace las jugadas sucias diez veces más caras: al que chamaquea una vez, se le acaba el crédito con todos. Tu ventaja competitiva es ser el hombre más confiable <b>y</b> el mejor informado de tu zona.</p>
+<h4>La práctica</h4>
+<p>Cuando detectes que alguien te aplica una de estas leyes, no lo confrontes: apúntalo en tu cuaderno. "Fulano usó generosidad selectiva antes de pedirme X." Estás entrenando el radar. El que detecta la jugada sin mostrar que la detectó tiene la ventaja.</p></div></details>
+<details class="card"><summary>3. Las leyes de la naturaleza humana — Robert Greene</summary><div class="bd"><h4>La esencia</h4>
+<p>El libro más profundo de Greene. Si las 48 leyes son las jugadas, éste es el manual del <b>jugador</b>: por qué las personas hacen lo que hacen, cómo leer sus motivos reales debajo de lo que dicen, y cómo dominarte a ti mismo — porque el primer carácter que tienes que aprender a leer es el tuyo.</p>
+<h4>Las ideas clave</h4>
+<p><b>1. Nadie es racional; todos racionalizamos.</b> Las personas deciden por emoción — miedo, envidia, orgullo, deseo — y luego inventan razones. Cuando alguien tome una decisión que "no tiene lógica", busca la emoción de fondo: ahí está la lógica real.</p>
+<p><b>2. El carácter se revela bajo presión.</b> En tiempos normales todos parecen buenos. Observa a la gente cuando pierde, cuando tiene poder sobre alguien más débil, cuando cree que nadie la ve, y cuando hay dinero fácil enfrente. Ahí está el carácter verdadero. Contrata y asóciate por carácter, no por carisma.</p>
+<p><b>3. Todos usamos máscara; aprende a ver detrás.</b> Las palabras se controlan fácil; el cuerpo no. Fíjate en el tono de voz, la tensión, las microexpresiones al mencionar ciertos temas, qué tan rápido responde alguien cuando le preguntas algo directo. El desajuste entre lo que dice y cómo lo dice es información.</p>
+<p><b>4. La envidia se disfraza.</b> Rara vez ataca de frente: aparece como crítica "constructiva", frialdad repentina o alegría discreta cuando te va mal. En cuanto te vaya mejor que a los de tu alrededor, la vas a generar. No presumas: los resultados discretos generan menos resistencia.</p>
+<p><b>5. Conoce tu propio lado oscuro.</b> Todos tenemos impulsos que negamos — agresividad, deseo de reconocimiento, terquedad. El que no los conoce, es esclavo de ellos y los demás se los manipulan. El que los conoce, los convierte en energía dirigida.</p>
+<p><b>6. Piensa en generaciones, no en días.</b> La mayoría de la gente vive reaccionando a lo urgente. El estratega se pregunta: ¿dónde quiero estar en 10 años, y qué movimiento de hoy me acerca? Esa sola pregunta te pone en el 1% de los jugadores.</p>
+<h4>En tu terreno</h4>
+<p>Este es tu libro central para <b>leer personas</b>: al comprador de ganado que llega con prisa fingida, al proveedor que se pone tenso cuando le preguntas por la entrega, al empleado cuyo ánimo cambió desde hace un mes. Cada persona con la que tratas tiene un motivo de fondo — necesidad de dinero, orgullo, miedo a perder su lugar, ambición. Tu trabajo es identificar el motivo de fondo de cada actor clave y apuntarlo. El que conoce el motivo del otro, conoce su precio y su límite.</p>
+<h4>La práctica</h4>
+<p>Elige a las 5 personas más importantes de tu operación. Escribe en tu cuaderno, para cada una: ¿qué la mueve de verdad? ¿qué teme perder? ¿cómo actúa bajo presión? Actualiza esas fichas cada mes. Es exactamente lo que hacía LBJ con cada senador.</p></div></details>
+<details class="card"><summary>4. Las armas de la persuasión — Robert Cialdini</summary><div class="bd"><h4>La esencia</h4>
+<p>Un psicólogo pasó años infiltrado entre vendedores, publicistas y reclutadores para responder una pregunta: ¿por qué la gente dice que sí? Encontró seis resortes automáticos que funcionan en casi todos. Quien los conoce, persuade mejor — y se defiende de quien los usa en su contra.</p>
+<h4>Los seis resortes</h4>
+<p><b>1. Reciprocidad.</b> El que recibe un favor siente una deuda casi física de devolverlo. Es el resorte más poderoso y la base de tu plan: <b>el favor hecho hoy a la persona correcta es un activo que cobra valor con el tiempo.</b> Regla fina: el favor funciona mejor cuando es personal, inesperado y hecho sin pedir nada a cambio en el momento.</p>
+<p><b>2. Compromiso y coherencia.</b> La gente necesita ser coherente con lo que ya dijo e hizo. El que logra un "sí" pequeño tiene medio camino al "sí" grande. Por eso: consigue acuerdos por escrito, aunque sean informales — un mensaje que diga "entonces quedamos en X" compromete mucho más que la palabra al aire.</p>
+<p><b>3. Prueba social.</b> La gente hace lo que ve hacer a los demás, sobre todo en la incertidumbre. "Los otros ganaderos de la zona ya trabajan así" convence más que cualquier argumento técnico.</p>
+<p><b>4. Simpatía.</b> Decimos sí a quien nos cae bien: al que se parece a nosotros, nos elogia con sinceridad y coopera con nosotros. Invertir cinco minutos en conversación personal antes de hablar de negocio no es perder el tiempo — es preparar el terreno.</p>
+<p><b>5. Autoridad.</b> Los símbolos de competencia — conocimiento demostrado, números precisos, trayectoria — abren puertas. El que llega a una negociación con las cifras exactas domina la mesa sin levantar la voz.</p>
+<p><b>6. Escasez.</b> Lo que se percibe escaso o a punto de perderse se desea más. La gente se mueve más por miedo a perder que por ganas de ganar. "Esto se cierra el viernes" mueve más que "cuando gustes".</p>
+<h4>En tu terreno</h4>
+<p>La reciprocidad es tu jugada maestra y ya la usas — un préstamo a un hombre clave es exactamente eso: un favor personal, inesperado, que genera una lealtad que el sueldo no compra. La finura está en construir un <b>portafolio de favores</b> deliberado: identificar a las personas influyentes de tu zona y tu gremio, y hacerles favores útiles <b>antes</b> de necesitarlas. Y en defensa: cuando alguien te haga un favor no pedido y luego venga con una petición grande, reconoce el resorte — la deuda de gratitud no te obliga a un mal negocio.</p>
+<h4>La práctica</h4>
+<p>Haz tu <b>mapa de favores</b>: dos columnas en el cuaderno — a quién le he hecho favores (y de qué tamaño), y quién me los ha hecho a mí. Ese balance es un mapa de poder real. Luego, una vez por semana, un favor deliberado a alguien que te interese tener cerca en los próximos 5 años.</p></div></details>
+<details class="card"><summary>5. Rompe la barrera del no — Chris Voss</summary><div class="bd"><h4>La esencia</h4>
+<p>Voss fue el negociador jefe de secuestros del FBI. Su descubrimiento: la negociación no es una batalla de argumentos, es un trabajo de <b>emociones e información</b>. El que entiende lo que el otro siente y necesita — antes de discutir números — controla la mesa. Es el libro más inmediatamente aplicable de los siete: puedes usarlo mañana mismo.</p>
+<h4>Las herramientas</h4>
+<p><b>1. La escucha activa es tu arma principal.</b> El error número uno es llegar a la negociación pensando en lo que vas a decir. Llega pensando en lo que vas a <b>descubrir</b>. El otro te va a decir cómo cerrarle el trato — si lo dejas hablar.</p>
+<p><b>2. El espejo (mirroring).</b> Repite las últimas 2-3 palabras de lo que dijo el otro, en tono de pregunta, y cállate. "...no puedo pagar ese precio." — "¿Ese precio?" — y el otro se explica, y al explicarse suelta información. Es ridículamente simple y funciona.</p>
+<p><b>3. Las etiquetas (labeling).</b> Nombra la emoción del otro sin juzgarla: "Parece que esto te tiene preocupado", "Se ve que para ti es importante que el pago sea puntual". La emoción nombrada se desactiva y el otro se siente entendido — y quien se siente entendido, coopera.</p>
+<p><b>4. Busca el "así es".</b> Cuando resumes la posición del otro tan bien que responde "así es", ganaste: se siente comprendido de verdad y baja la guardia. Es más valioso que un "sí" arrancado a presión.</p>
+<p><b>5. Preguntas calibradas.</b> Preguntas abiertas que empiezan con "cómo" o "qué" y que ponen al otro a resolver tu problema: "¿Cómo puedo hacer eso con estos costos?", "¿Qué necesitarías de mí para mejorar ese precio?". No confrontan, no revelan tu posición, y hacen que el otro trabaje para ti.</p>
+<p><b>6. El "no" es el inicio, no el final.</b> La gente se siente segura diciendo no. "¿Es mala idea que...?" abre más que "¿te parece bien que...?". Y cuidado con el "sí" fácil: muchas veces es un "sí" para quitarte de encima. Desconfía del acuerdo que se cierra demasiado rápido.</p>
+<p><b>7. Anclas y números precisos.</b> El primer número pone el marco de toda la negociación. Y un número preciso (37,850) suena calculado y es más difícil de regatear que uno redondo (40,000). Ten siempre tu número de salida decidido <b>antes</b> de sentarte.</p>
+<p><b>8. Cuidado con el "sí" sin "cómo".</b> Un acuerdo vale lo que valga su ejecución. Antes de cerrar, pregunta: "¿Cómo sabremos que esto va bien?", "¿Qué hacemos si pasa X?". El que garantiza la ejecución gana dos veces.</p>
+<h4>En tu terreno</h4>
+<p>Cada semana tienes mesas de negociación: precio del ganado, condiciones con proveedores, tratos con tus clientes grandes, acuerdos con empleados. La próxima vez que un comprador te diga "es mi última oferta", no contraargumentes: etiqueta ("parece que traes un tope apretado") y calibra ("¿cómo le hacemos para llegar al número que necesito?"). Vas a notar la diferencia en la primera semana.</p>
+<h4>La práctica</h4>
+<p>Una herramienta por semana, en conversaciones de bajo riesgo primero. Semana de espejos, semana de etiquetas, semana de preguntas calibradas. Apunta en el cuaderno qué pasó cada vez. En un mes las usarás sin pensar.</p></div></details>
+<details class="card"><summary>6. Los años de Lyndon Johnson — Robert Caro (especialmente <i>Master of the Senate</i>)</summary><div class="bd"><h4>La esencia</h4>
+<p>La biografía política más detallada jamás escrita: el retrato, movimiento por movimiento, del manipulador más extraordinario de la política americana. LBJ llegó al Senado sin dinero ni apellido, y en 4 años lo controlaba por completo. Es tu Frank Underwood real — con la diferencia de que aquí puedes estudiar <b>exactamente cómo lo hizo</b>.</p>
+<h4>El método LBJ</h4>
+<p><b>1. Información antes que todo.</b> Johnson sabía más de cada senador que nadie: su situación económica, sus ambiciones, sus miedos, sus deudas, su matrimonio, qué necesitaba para reelegirse. Llegaba a cada conversación sabiendo qué quería el otro <b>antes de que el otro lo dijera</b>. La información era su materia prima; todo lo demás se construía sobre ella.</p>
+<p><b>2. "El arte de leer a los hombres".</b> Caro lo describe estudiando a cada persona como un texto: qué decía, qué no decía, dónde se le tensaba la voz, a quién miraba. Decía que lo importante nunca es lo que el hombre dice, sino lo que le duele y lo que desea.</p>
+<p><b>3. El poder se construye sirviendo antes de mandar.</b> LBJ empezó haciéndose <b>útil</b> a los poderosos: resolvía problemas del líder Richard Russell antes de que se los pidiera, le hacía la vida fácil, se volvió indispensable. Cuando el poderoso dependía de él, la relación se invirtió. Primero sirves, luego diriges.</p>
+<p><b>4. El favor como moneda de largo plazo.</b> Construyó un banco de favores gigantesco: ayudaba a un senador con un proyecto, a otro con un comité, a otro con un problema personal — y nunca cobraba de inmediato. Cobraba años después, en el voto exacto que necesitaba. Un favor cobrado rápido es una transacción; un favor cobrado en el momento justo es poder.</p>
+<p><b>5. Cuenta los votos antes de jugar.</b> LBJ jamás llevaba un asunto a votación sin saber ya el resultado. Traducido: nunca entres a una junta, negociación o pleito sin saber de antemano quién está contigo, quién en contra y quién se puede voltear. Si no tienes los números, no juegues todavía — consíguelos primero.</p>
+<p><b>6. La persona correcta, no todas las personas.</b> No trataba de convencer a todos: identificaba al hombre-llave — el que, si se movía, movía a los demás — y concentraba toda su energía ahí.</p>
+<h4>En tu terreno</h4>
+<p>El método LBJ es tu modelo a seguir completo: (a) fichas de información de cada actor clave de tu mundo; (b) hacerte útil a los hombres-llave de tu zona y tu gremio antes de necesitarlos; (c) banco de favores de cobro lento; (d) nunca entrar a una negociación sin contar los votos. Pregúntate: ¿quiénes son los 3 "Richard Russell" de tu mundo — las personas cuyo apoyo te abriría más puertas en los próximos 10 años? Esa lista vale oro.</p>
+<h4>La práctica</h4>
+<p>Identifica a tus 3 hombres-llave. Para cada uno: ¿qué necesita que tú puedas resolver? ¿qué problema le puedes quitar de encima este mes? Empieza por uno. Sin pedir nada. El cobro llega solo, años después, en el momento que importe.</p></div></details>
+<details class="card"><summary>7. Titán: la vida de John D. Rockefeller — Ron Chernow</summary><div class="bd"><h4>La esencia</h4>
+<p>La historia del hombre de negocios más implacable y exitoso de la historia moderna: de contador pobre a controlar el 90% del petróleo americano. Su fuerza no fue el engaño — fue una combinación de <b>disciplina contable obsesiva, ventaja de costos, silencio estratégico y paciencia de décadas</b> que nadie pudo igualar.</p>
+<h4>El método Rockefeller</h4>
+<p><b>1. Los números son la verdad.</b> Rockefeller conocía sus costos al centavo — literalmente. Sabía cuánto costaba cada barril, cada barril de más, cada fuga. Cuando negociaba, sabía exactamente hasta dónde podía llegar él y hasta dónde el otro. <b>El que tiene mejores números tiene la ventaja en cada trato.</b></p>
+<p><b>2. La eficiencia es poder acumulado.</b> Cada peso de costo que le sacas a tu operación es un peso de margen que tu competidor no tiene. Rockefeller ganaba las guerras de precios porque su costo era el más bajo — podía aguantar donde otros quebraban. La operación eficiente no es aburrida: es tu arsenal.</p>
+<p><b>3. El silencio como estrategia.</b> Jamás anunciaba sus movimientos, jamás presumía sus ganancias, jamás respondía provocaciones. Sus competidores nunca sabían qué estaba haciendo hasta que ya estaba hecho. La discreción sobre tu dinero y tus planes no es timidez: es ventaja táctica.</p>
+<p><b>4. Compra en la crisis.</b> Su fortuna se hizo en los pánicos: cuando todos vendían con miedo, él compraba con caja. Eso exige dos cosas preparadas con años de anticipación: reservas de dinero y nervios fríos. Las crisis transfieren riqueza del apurado al preparado.</p>
+<p><b>5. Alianzas donde otros ven enemigos.</b> Antes de pelear con un competidor, Rockefeller intentaba comprarlo o asociarlo — muchas veces en términos generosos. Entendía que un competidor convertido en socio suma dos veces: deja de restarte y empieza a sumarte.</p>
+<p><b>6. Piensa en décadas.</b> Invertía en cosas que tardaban 10 y 20 años en pagar. La mayoría de la gente no puede esperar; ahí está la oportunidad del que sí puede. El juego largo tiene menos competidores.</p>
+<h4>En tu terreno</h4>
+<p>Rockefeller es tu modelo de negocio puro: conocer tus costos por animal, por litro, por ruta, mejor que nadie en tu zona; mantener la operación más eficiente de tu mercado; guardar silencio sobre tus planes y tus números; construir caja para comprar cuando otros tengan que vender — tierra, ganado, equipos, negocios enteros. En tu región habrá crisis — sequías, caídas de precio, apuros ajenos. El que llega a ellas con caja y datos, cosecha.</p>
+<h4>La práctica</h4>
+<p>Pregunta Rockefeller del mes: ¿cuál es el costo exacto que no conozco con precisión en mi operación? Ve por ese número. Y empieza a construir — aunque sea despacio — tu <b>fondo de oportunidades</b>: dinero que no se toca, cuyo único fin es comprar barato en la próxima crisis.</p></div></details></section>
+
+</main>
+
+<div id="modal">
+  <div class="mh"><button id="mcancel" onclick="cerrarModal()">Cancelar</button>
+  <b id="mtitle"></b><button id="msave" onclick="guardarModal()">Guardar</button></div>
+  <div id="mbody"></div>
+</div>
+
+<nav>
+  <button class="on" onclick="tab('hoy',this)">Hoy</button>
+  <button onclick="tab('plan',this)">Plan</button>
+  <button onclick="tab('cuaderno',this)">Cuaderno</button>
+  <button onclick="tab('libros',this)">Libros</button>
+</nav>
+
+<script>
+var SEMANAS = [{"n": 1, "tema": "Ver el mundo como es (Maquiavelo)", "lect": "resumen de El Príncipe", "dias": [{"d": 1, "t": "Lee \"La esencia\" y las ideas 1-2. Práctica: estrena tu cuaderno de jugadas. Escribe tu meta a 10 años en una frase."}, {"d": 2, "t": "Ideas 3-4. Práctica: apunta 3 decisiones recientes que tomaste por lo que alguien dijo y no por lo que hizo. ¿Qué habrías hecho distinto?"}, {"d": 3, "t": "Ideas 5-6. Práctica: identifica tu mayor dependencia (una persona, un cliente, un proveedor sin el cual te dolería mucho). Escribe una alternativa posible."}, {"d": 4, "t": "Relee \"En tu terreno\". Práctica: empieza el registro de promesas — toda promesa que te hagan hoy, al cuaderno, con fecha."}, {"d": 5, "t": "Práctica: pregúntale a la persona de más confianza de tu operación: \"¿qué problema estoy dejando pasar?\". Solo escucha. No te defiendas."}, {"d": 6, "t": "Práctica: identifica un \"dique\" que puedas construir este mes (una reserva, un respaldo, un segundo proveedor). Da el primer paso."}, {"d": 7, "t": "Repaso semanal: revisa el cuaderno. ¿Quién cumplió sus promesas esta semana? ¿Quién no?"}]}, {"n": 2, "tema": "Por qué la gente dice sí (Cialdini)", "lect": "resumen de Las armas de la persuasión", "dias": [{"d": 8, "t": "Lee la esencia y los resortes 1-2. Práctica: arranca tu mapa de favores (dados y recibidos)."}, {"d": 9, "t": "Resortes 3-4. Práctica: en tu próxima conversación de negocios, dedica los primeros 5 minutos a lo personal. Observa el cambio de tono."}, {"d": 10, "t": "Resortes 5-6. Práctica: prepara los números exactos de un tema pendiente y úsalos hoy en una conversación. Nota el efecto de la precisión."}, {"d": 11, "t": "Práctica: convierte un acuerdo de palabra en escrito hoy — un mensaje de \"entonces quedamos en esto\" basta."}, {"d": 12, "t": "Práctica: haz un favor pequeño, personal y no pedido a alguien valioso para tu futuro. Sin mencionar nada a cambio."}, {"d": 13, "t": "Práctica de defensa: recuerda la última vez que alguien te hizo un favor y luego te pidió algo grande. ¿Habrías aceptado sin el favor previo?"}, {"d": 14, "t": "Repaso: actualiza el mapa de favores. ¿Con quién estás en deuda? ¿Quién está en deuda contigo?"}]}, {"n": 3, "tema": "Negociar como el FBI (Voss)", "lect": "resumen de Rompe la barrera del no", "dias": [{"d": 15, "t": "Lee herramientas 1-2. Práctica: usa el espejo 3 veces hoy en pláticas normales. Repite las últimas palabras y cállate."}, {"d": 16, "t": "Herramientas 3-4. Práctica: etiqueta una emoción hoy (\"parece que esto te preocupa...\"). Busca un \"así es\"."}, {"d": 17, "t": "Herramienta 5. Práctica: sustituye un reclamo por una pregunta calibrada: en lugar de \"quedaste en entregarme\", prueba \"¿cómo vamos con lo que quedamos?\"."}, {"d": 18, "t": "Herramientas 6-7. Práctica: decide tu número de salida para tu próxima negociación real, y escríbelo ANTES de sentarte."}, {"d": 19, "t": "Herramienta 8. Práctica: a un acuerdo ya cerrado, agrégale el \"cómo\": \"¿cómo sabremos que esto va caminando bien?\"."}, {"d": 20, "t": "Práctica mayor: aplica el paquete completo (escuchar → espejo → etiqueta → pregunta calibrada) en una negociación real de esta semana."}, {"d": 21, "t": "Repaso: escribe qué herramienta te funcionó mejor y con quién. Esa es tu arma natural; afílala."}]}, {"n": 4, "tema": "El radar (48 leyes, defensa)", "lect": "resumen de Las 48 leyes — sección \"para defenderte\"", "dias": [{"d": 22, "t": "Práctica: repasa tus tratos del último año. ¿Alguien usó contigo la generosidad selectiva? ¿El espía amistoso? Apúntalo sin rencor: es entrenamiento."}, {"d": 23, "t": "Práctica: en cada conversación de hoy, fíjate quién pregunta mucho y cuenta poco. Apunta quién colecciona información en tu mundo."}, {"d": 24, "t": "Práctica: detecta una \"ilusión en venta\" (promesa demasiado buena) que tengas enfrente ahora. Escribe los números aburridos de esa promesa."}, {"d": 25, "t": "Práctica: revisa tus cuentas claras con amigos. ¿Hay algún trato con un amigo que no tenga números claros? Ponle números esta semana."}, {"d": 26, "t": "Práctica: hoy, en una junta o plática, di deliberadamente menos de lo necesario. Deja silencios. Observa quién los llena y con qué."}, {"d": 27, "t": "Práctica: identifica la envidia disfrazada a tu alrededor (crítica constante, frialdad ante tus logros). No la confrontes; solo apúntala y baja el perfil con esa persona."}, {"d": 28, "t": "Repaso: escribe las 3 jugadas que más se usan contra ti. Ya tienes radar."}]}, {"n": 5, "tema": "La ofensiva limpia (48 leyes, ejecución)", "lect": "resumen de Las 48 leyes — sección \"para ejecutar\"", "dias": [{"d": 29, "t": "Ley 5. Práctica: escribe qué reputación exacta quieres tener en tu zona en una frase. Todo lo que hagas esta semana, mídelo contra esa frase."}, {"d": 30, "t": "Ley 13. Práctica: replantea una petición pendiente en términos del interés del otro y hazla hoy."}, {"d": 31, "t": "Ley 35. Práctica: identifica un trato donde estés mostrando prisa. Detente. Define qué esperas y hasta cuándo."}, {"d": 32, "t": "Ley 9. Práctica: hay algo que llevas tiempo tratando de convencer con palabras. Diseña la demostración pequeña que lo pruebe con hechos."}, {"d": 33, "t": "Ley 43. Práctica: elige a la persona que necesitas que haga algo. ¿Qué necesitaría para QUERER hacerlo? Dáselo."}, {"d": 34, "t": "Práctica: revisa tu registro de promesas — ¿tú has cumplido todo lo que has prometido este mes? La reputación empieza en casa."}, {"d": 35, "t": "Repaso: ¿qué ley ejecutaste mejor? ¿Cuál te cuesta más? Esa es tu tarea del mes próximo."}]}, {"n": 6, "tema": "Leer personas (Leyes de la naturaleza humana)", "lect": "resumen de Las leyes de la naturaleza humana", "dias": [{"d": 36, "t": "Ideas 1-2. Práctica: arranca las fichas de tus 5 personas clave: qué la mueve, qué teme, cómo actúa bajo presión."}, {"d": 37, "t": "Idea 3. Práctica: en cada conversación de hoy, fíjate en UNA cosa no verbal: tono, manos, tensión al tocar ciertos temas. Apunta un hallazgo."}, {"d": 38, "t": "Práctica: piensa en una decisión \"ilógica\" que alguien tomó recientemente cerca de ti. ¿Qué emoción la explica? (miedo, orgullo, envidia, necesidad)."}, {"d": 39, "t": "Idea 4. Práctica: ¿a quién le va peor que a ti que ve tus resultados de cerca? Baja el perfil con esa persona una semana y observa."}, {"d": 40, "t": "Idea 5. Práctica (la difícil): escribe TUS tres impulsos que te han costado dinero o relaciones. Solo el que se conoce, se controla."}, {"d": 41, "t": "Idea 6. Práctica: revisa tu meta a 10 años del Día 1. ¿Qué decisión de esta semana la sirve? ¿Cuál la traiciona?"}, {"d": 42, "t": "Repaso: relee tus 5 fichas. Complétalas con lo observado. Ya piensas como LBJ."}]}, {"n": 7, "tema": "El método LBJ (Caro)", "lect": "resumen de Los años de Lyndon Johnson", "dias": [{"d": 43, "t": "Método 1-2. Práctica: elige a tu actor más importante. Llena su ficha completa: situación, ambición, miedo, qué necesita para \"reelegirse\" (mantener su posición)."}, {"d": 44, "t": "Método 3. Práctica: identifica a tus 3 hombres-llave (tus \"Richard Russell\"). ¿A cuál puedes serle útil este mes?"}, {"d": 45, "t": "Método 4. Práctica: revisa tu mapa de favores. ¿Tienes favores \"cobrables\"? No los cobres aún — solo identifica cuál cobrarías y para qué."}, {"d": 46, "t": "Método 5. Práctica: antes de tu próxima junta o negociación, cuenta los votos: ¿quién está contigo, quién en contra, quién se voltea? Si no sabes, averigua antes de jugar."}, {"d": 47, "t": "Método 6. Práctica: en un asunto donde intentas convencer a varios, identifica al hombre-llave que mueve a los demás. Concentra ahí tu esfuerzo."}, {"d": 48, "t": "Práctica mayor: ejecuta el favor al hombre-llave elegido el Día 44. Personal, útil, sin cobrar."}, {"d": 49, "t": "Repaso: tu banco de favores, tus fichas y tu conteo de votos. Este es el método completo; lo demás es repetición."}]}, {"n": 8, "tema": "El juego largo (Rockefeller) + integración", "lect": "resumen de Titán", "dias": [{"d": 50, "t": "Método 1-2. Práctica: elige el costo que no conoces con precisión. Empieza a medirlo hoy."}, {"d": 51, "t": "Método 3. Práctica: audita tu silencio: ¿quién sabe de tus planes y ganancias que no necesita saberlo? Cierra una fuga."}, {"d": 52, "t": "Método 4. Práctica: define tu fondo de oportunidades: cuánto, dónde, y la regla de cuándo sí se usa (solo para comprar barato en crisis)."}, {"d": 53, "t": "Método 5. Práctica: ¿qué competidor o rival podría ser mejor aliado que enemigo? Escribe cómo se vería esa alianza."}, {"d": 54, "t": "Método 6. Práctica: escribe una inversión a 10 años que casi nadie de tu zona haría por impaciencia. No la ejecutes aún; solo desarróllala."}, {"d": 55, "t": "Integración: relee tu cuaderno completo, del Día 1 a hoy. Subraya los 5 hallazgos más valiosos."}, {"d": 56, "t": "Escribe tu doctrina personal: 10 reglas tuyas, con tus palabras, sacadas de estas 8 semanas. Esa página vale más que los 7 libros — es tuya."}]}];
+var INICIO = Date.UTC(2026, 7, 3); // lunes 3 de agosto de 2026 (Día 1)
+
+/* ---------- utilidades ---------- */
+function hoyMX(){
+  var s = new Intl.DateTimeFormat('en-CA', {timeZone:'America/Mexico_City',
+    year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
+  var p = s.split('-'); return Date.UTC(+p[0], +p[1]-1, +p[2]);
+}
+function fechaMX(){
+  return new Intl.DateTimeFormat('es-MX', {timeZone:'America/Mexico_City',
+    day:'numeric', month:'long', year:'numeric'}).format(new Date());
+}
+function diaActual(){ return Math.floor((hoyMX() - INICIO) / 86400000) + 1; }
+function semanaDe(d){ return SEMANAS[Math.min(7, Math.floor((d-1)/7))]; }
+function entradaDe(d){
+  var w = semanaDe(d);
+  for(var i=0;i<w.dias.length;i++) if(w.dias[i].d===d) return w.dias[i];
+  return null;
+}
+function he(t){ return (t==null?'':String(t)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* ---------- almacenamiento ---------- */
+var mem = {}, storageOk = true;
+try{ localStorage.setItem('eyp_test','1'); localStorage.removeItem('eyp_test'); }
+catch(e){ storageOk = false; }
+function gs(k){ try{ return localStorage.getItem(k); }catch(e){ return mem[k]||null; } }
+function ss(k,v){ try{ localStorage.setItem(k,v); }catch(e){ mem[k]=v; } }
+
+function hechos(){ try{ return JSON.parse(gs('eyp')||'[]'); }catch(e){ return []; } }
+function toggle(d){
+  var h = hechos(), i = h.indexOf(d);
+  if(i>=0) h.splice(i,1); else h.push(d);
+  ss('eyp', JSON.stringify(h)); pinta();
+}
+
+var VACIO = {diario:[], fichas:[], favores:[], promesas:[], jugadas:[], meta:{}};
+function libro(){
+  try{
+    var d = JSON.parse(gs('eyp_cuaderno')||'null');
+    if(!d) return JSON.parse(JSON.stringify(VACIO));
+    for(var k in VACIO) if(!(k in d)) d[k] = JSON.parse(JSON.stringify(VACIO[k]));
+    return d;
+  }catch(e){ return JSON.parse(JSON.stringify(VACIO)); }
+}
+function guardaLibro(d){ ss('eyp_cuaderno', JSON.stringify(d)); }
+
+/* ---------- tipos del cuaderno ---------- */
+var TIPOS = {
+ diario: {nom:'Diario', nuevo:'＋ Entrada de hoy', fields:[
+   {k:'dia', l:'Día del plan', t:'text'},
+   {k:'hecha', l:'¿Hice la práctica del día?', t:'sel', o:['Sí','A medias','No']},
+   {k:'obs', l:'Qué observé hoy (personas, señales, movimientos)', t:'area'},
+   {k:'prom', l:'Promesas hechas o recibidas hoy', t:'area'},
+   {k:'lec', l:'Una lección del día', t:'area'}],
+   tit:function(e){return 'Día '+(e.dia||'—')+(e.hecha?' · práctica: '+e.hecha:'');},
+   sub:function(e){return e.f||'';}, res:function(e){return e.lec||e.obs||'';}},
+ fichas: {nom:'Fichas', nuevo:'＋ Nueva ficha de persona', fields:[
+   {k:'nombre', l:'Nombre o apodo', t:'text'},
+   {k:'papel', l:'Papel en mi mundo', t:'sel', o:['Empleado','Proveedor','Comprador','Aliado','Hombre-llave','Rival','Otro']},
+   {k:'mueve', l:'¿Qué lo mueve de verdad?', t:'area'},
+   {k:'teme', l:'¿Qué teme perder?', t:'area'},
+   {k:'presion', l:'¿Cómo actúa bajo presión?', t:'area'},
+   {k:'notas', l:'Notas y señales', t:'area'}],
+   tit:function(e){return e.nombre||'(sin nombre)';},
+   sub:function(e){return (e.papel||'')+(e.f?' · '+e.f:'');}, res:function(e){return e.mueve||e.notas||'';}},
+ favores: {nom:'Favores', nuevo:'＋ Registrar favor', fields:[
+   {k:'persona', l:'Persona', t:'text'},
+   {k:'favor', l:'El favor (qué se hizo)', t:'area'},
+   {k:'dir', l:'Dirección', t:'sel', o:['Yo lo di','Yo lo recibí']},
+   {k:'tam', l:'Tamaño', t:'sel', o:['Chico','Mediano','Grande']},
+   {k:'estado', l:'Estado', t:'sel', o:['Pendiente','Cobrado','Pagado']},
+   {k:'notas', l:'Notas', t:'area'}],
+   tit:function(e){return (e.persona||'(¿quién?)')+' — '+(e.dir==='Yo lo di'?'le hice un favor':'me hizo un favor');},
+   sub:function(e){return (e.tam||'')+(e.estado?' · '+e.estado:'')+(e.f?' · '+e.f:'');}, res:function(e){return e.favor||'';}},
+ promesas: {nom:'Promesas', nuevo:'＋ Registrar promesa', fields:[
+   {k:'quien', l:'¿Quién prometió?', t:'text'},
+   {k:'que', l:'¿Qué prometió?', t:'area'},
+   {k:'cuando', l:'¿Para cuándo?', t:'text'},
+   {k:'estado', l:'¿Cumplió?', t:'sel', o:['Pendiente','Cumplió','A medias','No cumplió']},
+   {k:'nota', l:'Nota', t:'area'}],
+   tit:function(e){return e.quien||'(¿quién?)';},
+   sub:function(e){return (e.estado||'Pendiente')+(e.cuando?' · para: '+e.cuando:'')+(e.f?' · '+e.f:'');},
+   res:function(e){return e.que||'';}},
+ jugadas: {nom:'Jugadas', nuevo:'＋ Analizar una jugada', fields:[
+   {k:'nombre', l:'Nombre de la jugada', t:'text'},
+   {k:'q1', l:'1. ¿Qué quiere cada actor DE VERDAD?', t:'area'},
+   {k:'q2', l:'2. ¿Qué información tiene cada quien, y cuál me falta?', t:'area'},
+   {k:'q3', l:'3. ¿Qué palancas tengo? (favores, alternativas, tiempo, información, aliados)', t:'area'},
+   {k:'q4', l:'4. ¿Qué señal manda cada opción?', t:'area'},
+   {k:'q5', l:'5. ¿Cómo se ve esta jugada en 5 años?', t:'area'},
+   {k:'dec', l:'Decisión y siguiente paso', t:'area'}],
+   tit:function(e){return e.nombre||'(sin nombre)';},
+   sub:function(e){return e.f||'';}, res:function(e){return e.dec||e.q1||'';}}
+};
+var SECCION = 'diario', EDITANDO = null;
+
+/* ---------- pestañas ---------- */
+function tab(id, btn){
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('on')});
+  document.getElementById(id).classList.add('on');
+  document.querySelectorAll('nav>button').forEach(function(b){b.classList.remove('on')});
+  btn.classList.add('on');
+  window.scrollTo(0,0);
+}
+function irCuaderno(sec){
+  SECCION = sec;
+  var btns = document.querySelectorAll('nav>button');
+  tab('cuaderno', btns[2]); pintaCuaderno();
+}
+
+/* ---------- HOY ---------- */
+function pintaHoy(){
+  var d = diaActual(), el = document.getElementById('hoy'), html='';
+  if(!storageOk){
+    html += '<div class="warn">Aviso: este navegador no está guardando datos. '+
+    'Abre la app desde su dirección en Safari e instálala en tu pantalla de inicio.</div>';
+  }
+  if(d < 1){
+    html += '<div class="card"><p class="kicker">Tu plan</p>'+
+    '<p class="big">Arranca el lunes 3 de agosto</p>'+
+    '<p>Mientras tanto: lee la Introducción en Libros y estrena tu Cuaderno.</p></div>';
+  } else if(d > 56){
+    html += '<div class="card"><p class="kicker">Programa completado</p>'+
+    '<p class="big">56 de 56. Se dice fácil; no lo es.</p>'+
+    '<p>Relee tu doctrina personal una vez al mes. Y cuando quieras, pídele a Claude '+
+    'la segunda vuelta: más profunda, sobre tus jugadas reales.</p></div>';
+  } else {
+    var w = semanaDe(d), e = entradaDe(d), did = hechos().indexOf(d)>=0;
+    html += '<div class="card"><p class="kicker">Semana '+w.n+' · '+w.tema+'</p>'+
+    '<p class="big">Día '+d+' de 56</p>'+
+    '<p class="lect">Lectura de la semana: '+w.lect+'.</p>'+
+    '<p>'+e.t+'</p>'+
+    '<button class="btn'+(did?' did':'')+'" onclick="toggle('+d+')">'+
+    (did?'✓ Hecho — bien jugado':'Marcar como hecho')+'</button></div>';
+  }
+  html += '<div class="card"><p class="kicker">Tu cuaderno</p>'+
+  '<p class="note">La lectura te da el mapa; el cuaderno te da el músculo. Cinco minutos cada noche.</p>'+
+  '<button class="btn" onclick="irCuaderno(\'diario\');nuevo()">Escribir la entrada de hoy</button>'+
+  '<button class="btn sec" onclick="irCuaderno(\'jugadas\');nuevo()">Analizar una jugada</button></div>';
+  el.innerHTML = html;
+}
+
+/* ---------- PLAN ---------- */
+function pintaPlan(){
+  var d = diaActual(), h = hechos(), out='';
+  for(var i=0;i<SEMANAS.length;i++){
+    var w = SEMANAS[i], abierta = (d>=1 && d<=56 && semanaDe(d).n===w.n);
+    out += '<details class="card week"'+(abierta?' open':'')+'><summary>'+
+      '<span><span style="color:var(--gold)">Semana '+w.n+'</span> — '+w.tema+'</span></summary>'+
+      '<div class="bd"><p class="lect">Lectura: '+w.lect+'.</p>';
+    for(var j=0;j<w.dias.length;j++){
+      var e = w.dias[j], did = h.indexOf(e.d)>=0;
+      out += '<div class="day'+(e.d===d?' today':'')+'">'+
+        '<button class="chk'+(did?' did':'')+'" onclick="toggle('+e.d+')">✓</button>'+
+        '<div><span class="dn">DÍA '+e.d+(e.d===d?' · HOY':'')+'</span>'+
+        '<p>'+e.t+'</p></div></div>';
+    }
+    out += '</div></details>';
+  }
+  document.getElementById('planlist').innerHTML = out;
+  var n = h.length;
+  document.getElementById('barfill').style.width = (n/56*100)+'%';
+  document.getElementById('pct').textContent = n+' de 56 días completados';
+}
+
+/* ---------- CUADERNO ---------- */
+function pintaCuaderno(){
+  var segEl = document.getElementById('seg'), out='';
+  var favs = libro().favores, dados=0, recib=0;
+  for(var i=0;i<favs.length;i++){ if(favs[i].dir==='Yo lo di') dados++; else recib++; }
+  var cuenta = {diario:libro().diario.length, fichas:libro().fichas.length,
+    favores:favs.length, promesas:libro().promesas.length, jugadas:libro().jugadas.length};
+  for(var k in TIPOS){
+    out += '<button class="'+(k===SECCION?'on':'')+'" onclick="SECCION=\''+k+'\';pintaCuaderno()">'+
+      TIPOS[k].nom+(cuenta[k]?' ('+cuenta[k]+')':'')+'</button>';
+  }
+  segEl.innerHTML = out;
+  document.getElementById('addbtn').textContent = TIPOS[SECCION].nuevo;
+  document.getElementById('addbtn').onclick = function(){ nuevo(); };
+
+  // aviso de respaldo
+  var meta = libro().meta||{}, total = cuenta.diario+cuenta.fichas+cuenta.favores+cuenta.promesas+cuenta.jugadas;
+  var warn = '';
+  if(total >= 5){
+    var last = meta.lastBackup ? Math.floor((hoyMX()-Date.parse(meta.lastBackup))/86400000) : null;
+    if(last===null) warn = 'Aún no haces ningún respaldo. Baja al final y toca “Exportar respaldo”.';
+    else if(last > 7) warn = 'Tu último respaldo fue hace '+last+' días. Haz uno nuevo abajo.';
+  }
+  document.getElementById('bkwarn').innerHTML = warn?'<div class="warn">'+warn+'</div>':'';
+  var meta2 = libro().meta||{};
+  document.getElementById('bkinfo').textContent = meta2.lastBackup ?
+    'Último respaldo: '+meta2.lastBackup+'. El respaldo es un archivo con todo tu cuaderno; guárdalo donde quieras (Archivos, Drive, WhatsApp contigo mismo).' :
+    'El respaldo descarga un archivo con todo tu cuaderno. Hazlo una vez por semana; tu cuaderno es oro.';
+
+  pintaLista();
+}
+function pintaLista(){
+  var q = (document.getElementById('search').value||'').toLowerCase();
+  var arr = libro()[SECCION], T = TIPOS[SECCION], out='';
+  var extra = '';
+  if(SECCION==='favores'){
+    var dados=0, recib=0;
+    for(var i=0;i<arr.length;i++){ if(arr[i].dir==='Yo lo di') dados++; else recib++; }
+    if(arr.length) extra = '<p class="pct" style="margin:0 0 10px">Balance: '+dados+' dados · '+recib+' recibidos</p>';
+  }
+  var n=0;
+  for(var i=0;i<arr.length;i++){
+    var e = arr[i];
+    if(q && JSON.stringify(e).toLowerCase().indexOf(q)<0) continue;
+    n++;
+    out += '<div class="item" onclick="editar(\''+e.id+'\')">'+
+      '<div class="t">'+he(T.tit(e))+'</div>'+
+      (T.sub(e)?'<div class="s">'+he(T.sub(e))+'</div>':'')+
+      (T.res(e)?'<div class="x">'+he(T.res(e))+'</div>':'')+'</div>';
+  }
+  if(!n) out = '<div class="empty">'+(q?'Nada encontrado.':'Todavía no hay nada aquí. Toca el botón de arriba para empezar.')+'</div>';
+  document.getElementById('list').innerHTML = extra + out;
+}
+document.getElementById('search').addEventListener('input', pintaLista);
+
+/* ---------- formulario ---------- */
+function abrirForm(titulo, valores){
+  var T = TIPOS[SECCION], out='';
+  for(var i=0;i<T.fields.length;i++){
+    var f = T.fields[i], v = valores[f.k]||'';
+    out += '<label class="fl">'+he(f.l)+'</label>';
+    if(f.t==='area') out += '<textarea class="fi" id="f_'+f.k+'">'+he(v)+'</textarea>';
+    else if(f.t==='sel'){
+      out += '<select class="fi" id="f_'+f.k+'">';
+      if(!v) out += '<option value="">—</option>';
+      for(var j=0;j<f.o.length;j++)
+        out += '<option'+(v===f.o[j]?' selected':'')+'>'+f.o[j]+'</option>';
+      out += '</select>';
+    }
+    else out += '<input class="fi" id="f_'+f.k+'" value="'+he(v)+'">';
+  }
+  if(EDITANDO) out += '<button class="btn del" onclick="borrar(this)">Eliminar</button>';
+  document.getElementById('mtitle').textContent = titulo;
+  document.getElementById('mbody').innerHTML = out;
+  document.getElementById('modal').classList.add('on');
+  document.body.style.overflow='hidden';
+}
+function nuevo(){
+  EDITANDO = null;
+  var pre = {};
+  if(SECCION==='diario'){
+    var d = diaActual();
+    if(d>=1 && d<=56) pre.dia = String(d);
+  }
+  abrirForm(TIPOS[SECCION].nuevo.replace('＋ ',''), pre);
+}
+function editar(id){
+  var arr = libro()[SECCION];
+  for(var i=0;i<arr.length;i++) if(arr[i].id===id){ EDITANDO = arr[i]; break; }
+  if(EDITANDO) abrirForm('Editar', EDITANDO);
+}
+function cerrarModal(){
+  document.getElementById('modal').classList.remove('on');
+  document.body.style.overflow='';
+  EDITANDO = null;
+}
+function guardarModal(){
+  var T = TIPOS[SECCION], d = libro();
+  var e = EDITANDO ? null : {id: 'e'+Date.now()+Math.floor(Math.random()*999),
+                             f: fechaMX()};
+  var target = e;
+  if(EDITANDO){
+    var arr = d[SECCION];
+    for(var i=0;i<arr.length;i++) if(arr[i].id===EDITANDO.id){ target = arr[i]; break; }
+  }
+  for(var i=0;i<T.fields.length;i++){
+    var k = T.fields[i].k;
+    target[k] = document.getElementById('f_'+k).value.trim();
+  }
+  if(!EDITANDO) d[SECCION].unshift(target);
+  guardaLibro(d);
+  cerrarModal(); pintaCuaderno();
+}
+var BORRA1 = false;
+function borrar(btn){
+  if(!BORRA1){ BORRA1 = true; btn.textContent = '¿Seguro? Toca otra vez para eliminar'; return; }
+  BORRA1 = false;
+  var d = libro(), arr = d[SECCION];
+  for(var i=0;i<arr.length;i++) if(arr[i].id===EDITANDO.id){ arr.splice(i,1); break; }
+  guardaLibro(d); cerrarModal(); pintaCuaderno();
+}
+
+/* ---------- respaldo ---------- */
+function exportar(){
+  var data = {app:'Estrategia y Poder', fecha: new Date().toISOString(),
+              cuaderno: libro(), plan: hechos()};
+  var txt = JSON.stringify(data, null, 1);
+  var d = libro(); d.meta = d.meta||{}; d.meta.lastBackup = fechaMX(); guardaLibro(d);
+  var nombre = 'respaldo-estrategia.json';
+  var blob = new Blob([txt], {type:'application/json'});
+  var file = null;
+  try{ file = new File([blob], nombre, {type:'application/json'}); }catch(e){}
+  if(file && navigator.canShare && navigator.canShare({files:[file]})){
+    navigator.share({files:[file], title:'Respaldo Estrategia'}).catch(function(){});
+  } else {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = nombre;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  }
+  pintaCuaderno();
+}
+var IMP1 = false;
+function importar(btn){
+  if(!IMP1){ IMP1 = true;
+    btn.textContent = 'Esto REEMPLAZA tu cuaderno actual. Toca otra vez para elegir el archivo';
+    return; }
+  IMP1 = false; btn.textContent = 'Importar respaldo';
+  document.getElementById('impfile').click();
+}
+document.getElementById('impfile').addEventListener('change', function(ev){
+  var f = ev.target.files[0]; if(!f) return;
+  var r = new FileReader();
+  r.onload = function(){
+    try{
+      var data = JSON.parse(r.result);
+      if(data.cuaderno){ guardaLibro(data.cuaderno); }
+      if(data.plan){ ss('eyp', JSON.stringify(data.plan)); }
+      pinta(); pintaCuaderno();
+      alertaSuave('Respaldo importado.');
+    }catch(e){ alertaSuave('Ese archivo no es un respaldo válido.'); }
+  };
+  r.readAsText(f); ev.target.value='';
+});
+function alertaSuave(msg){
+  var w = document.getElementById('bkwarn');
+  w.innerHTML = '<div class="warn">'+he(msg)+'</div>';
+  setTimeout(function(){ pintaCuaderno(); }, 2500);
+}
+
+/* ---------- arranque ---------- */
+function pinta(){ pintaHoy(); pintaPlan(); }
+pinta(); pintaCuaderno();
+if('serviceWorker' in navigator){
+  try{ navigator.serviceWorker.register('sw.js'); }catch(e){}
+}
+</script>
+</body>
+</html>
