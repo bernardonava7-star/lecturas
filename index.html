@@ -340,6 +340,40 @@ function gs(k){ try{ return localStorage.getItem(k); }catch(e){ return mem[k]||n
 function ss(k,v){ try{ localStorage.setItem(k,v); }catch(e){ mem[k]=v; } }
 
 function hechos(){ try{ return JSON.parse(gs('eyp')||'[]'); }catch(e){ return []; } }
+
+/* ---------- aviso al recordatorio de las 7am ----------
+   El recordatorio corre en la nube y no puede ver este teléfono, así que antes
+   calculaba el día por calendario y se adelantaba cada vez que se saltaba uno.
+   Esto le publica una copia del avance: qué días llevas hechos y cuál es el
+   primero pendiente. Va en UN SOLO SENTIDO —de aquí hacia allá— para que una
+   falla de red jamás pueda borrar lo que tienes guardado en el teléfono; si no
+   hay internet no pasa nada, se reintenta al siguiente cambio. */
+var SYNC_URL = 'https://bkurbbuseuxxymfehvce.supabase.co/rest/v1/eyp_progreso';
+var SYNC_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJrdXJiYnVzZXV4eHltZmVodmNlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU1MzA5MDcsImV4cCI6MjA5MTEwNjkwN30.96R-H4bjxB9qSTeDRINaTGBRIBmri92HLIXRGiNF4Ik';
+function sincroniza(){
+  try{
+    if(typeof fetch !== 'function') return;
+    var h = hechos().slice().sort(function(a,b){ return a-b; });
+    fetch(SYNC_URL, {
+      method: 'POST',
+      headers: {
+        'apikey': SYNC_KEY,
+        'Authorization': 'Bearer ' + SYNC_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': 'resolution=merge-duplicates'
+      },
+      body: JSON.stringify({
+        clave: 'bernardo-eyp',
+        dias_hechos: h,
+        // El primero SIN terminar, no el del calendario: así el dato no caduca
+        // aunque pasen días sin abrir la app.
+        dia_pendiente: diaPendiente(),
+        actualizado: new Date().toISOString()
+      })
+    }).catch(function(){});
+  }catch(e){}
+}
+
 function toggle(d){
   var h = hechos(), i = h.indexOf(d);
   if(i<0){
@@ -352,7 +386,7 @@ function toggle(d){
     }
   }
   if(i>=0) h.splice(i,1); else h.push(d);
-  ss('eyp', JSON.stringify(h)); pinta();
+  ss('eyp', JSON.stringify(h)); pinta(); sincroniza();
   if(i<0){
     var sig = diaActual();
     if(sig !== d && sig>=1 && sig<=56) aviso('Día '+d+' listo ✓ — se abre el Día '+sig+'.');
@@ -734,6 +768,9 @@ function alertaSuave(msg){
 /* ---------- arranque ---------- */
 function pinta(){ pintaHoy(); pintaPlan(); }
 pinta(); pintaCuaderno();
+// También al abrir: si importó un respaldo en otro teléfono o marcó días sin
+// internet, el recordatorio se entera la próxima vez que abra la app.
+sincroniza();
 if('serviceWorker' in navigator){
   try{ navigator.serviceWorker.register('sw.js'); }catch(e){}
 }
